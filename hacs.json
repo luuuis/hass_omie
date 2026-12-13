@@ -3,5 +3,5 @@
   "render_readme": true,
   "zip_release": true,
   "filename": "hass_omie.zip",
-  "homeassistant": "2023.1.0"
+  "homeassistant": "2026.1.0"
 }
