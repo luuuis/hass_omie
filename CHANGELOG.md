@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.2](https://github.com/luuuis/hass_omie/compare/v2.1.1...v2.1.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* update pyomie to 1.2.2 ([#133](https://github.com/luuuis/hass_omie/issues/133)) ([680e892](https://github.com/luuuis/hass_omie/commit/680e892786c9c36531eeb07e28aa445a2034c54c))
+
 ## [2.1.1](https://github.com/luuuis/hass_omie/compare/v2.1.0...v2.1.1) (2026-11-12)
 
 
