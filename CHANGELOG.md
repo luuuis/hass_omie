@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.3](https://github.com/luuuis/hass_omie/compare/v2.1.2...v2.1.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency pyomie to v1.2.3 ([#138](https://github.com/luuuis/hass_omie/issues/138)) ([b7ac927](https://github.com/luuuis/hass_omie/commit/b7ac927bcf34d2fb2b4e2e5f88a87c975446b600))
+
 ## [2.1.2](https://github.com/luuuis/hass_omie/compare/v2.1.1...v2.1.2) (2026-12-13)
 
 
