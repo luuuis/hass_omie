@@ -8,7 +8,7 @@ readme = "README.md"
 requires-python = ">=3.14.2,<3.16"
 dependencies = [
     "homeassistant>=2026.1.0",
-    "pytz>=2025.2,<2026",
+    "pytz>=2026.6,<2027",
     "pyomie==1.2.3",
 ]
 
