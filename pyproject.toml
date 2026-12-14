@@ -16,3 +16,8 @@ dependencies = [
 # This is a Home Assistant custom component, loaded from custom_components/ by HA.
 # There is nothing to build or install: uv only manages the dev environment.
 package = false
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+]
