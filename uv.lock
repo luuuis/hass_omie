@@ -151,16 +151,16 @@ wheels = [
 
 [[package]]
 name = "aiointercept"
-version = "0.1.12"
+version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "multidict" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fa/0e/ba2ed3a3ecb3f4edfe21bd4af7325c41118d18ccda2b4132bcc1d77a3049/aiointercept-0.1.12.tar.gz", hash = "sha256:d5f36e5ed69ffa7caf9b686ca7a32cc26d57564ff1a68c5a2a94c6c9c0f7a75d", size = 174930, upload-time = "2026-09-28T18:38:42.447Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2c/88/0e6de3b67ecb42e8e4451f5f3c57ccb5f8e4b6cde657d197e22600dad4f0/aiointercept-1.0.0.tar.gz", hash = "sha256:99c52ba2d6c282f1e0cbeba2225279eca581cf24b6a3c893929bacf8774e8f70", size = 188546, upload-time = "2026-10-12T16:36:48.385Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5f/62/d818ad10279a09b2e4ebc39c82990318fa768a8c1bc0d401c90ff1c23bdb/aiointercept-0.1.12-py3-none-any.whl", hash = "sha256:6b63d0512bb0d3ff1d6e2f43ba491c2ea9ad5d99e10114995f6582d7314e66b9", size = 19883, upload-time = "2026-09-28T18:38:41.076Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/28/042b1a6e3e70043919cd197a5a99af0eec510d6d87a8ddb175c350590984/aiointercept-1.0.0-py3-none-any.whl", hash = "sha256:1c6b5543a611d29cc899f6c9b117ad61cb657dd2fb8c95ab8199cb8a5842b616", size = 20301, upload-time = "2026-10-12T16:36:47.208Z" },
 ]
 
 [[package]]
@@ -959,7 +959,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.1.0" },
-    { name = "pyomie", specifier = "==1.2.2" },
+    { name = "pyomie", specifier = "==1.2.3" },
     { name = "pytz", specifier = ">=2025.2,<2026" },
 ]
 
@@ -1660,16 +1660,16 @@ wheels = [
 
 [[package]]
 name = "pyomie"
-version = "1.2.2"
+version = "1.2.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "aiointercept" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a3/17/4c48721fd4ff98a05220eacf1457ae567d287c6a91cb99f771780200c8a3/pyomie-1.2.2.tar.gz", hash = "sha256:eb775384ae4ce4dd95c0a8dcf6284640983a7894687cf045a85923a9548ee65b", size = 15155, upload-time = "2026-12-13T00:53:00.108Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/a5/d70c1459f6ff145cd1ab1ec3d3db98b64e9a370c2f62050c266b4894d546/pyomie-1.2.3.tar.gz", hash = "sha256:846ce876c2b1c96ca2219d7ab3a3b1fbc14d62772c685e632efeeb725bb71730", size = 14057, upload-time = "2026-12-14T06:59:49.89Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/b9/689fb14c743acd6549857f3e0f48e8fa34fac92e198be9c5bdf304c15095/pyomie-1.2.2-py3-none-any.whl", hash = "sha256:e9888b734e3ca2d121b2b063644b0920f25f2864495d8641f26f1fdb3d8a9b20", size = 14418, upload-time = "2026-12-13T00:52:59.029Z" },
+    { url = "https://files.pythonhosted.org/packages/99/a5/606ba44fbdb0f2b263e2eb94fd0aaaa6fdc4d05280a7397b880df519622e/pyomie-1.2.3-py3-none-any.whl", hash = "sha256:cf28c93123aff4cef2a63a792e137790ad8ac060bac3a1a7e98a160294f783be", size = 13819, upload-time = "2026-12-14T06:59:48.871Z" },
 ]
 
 [[package]]

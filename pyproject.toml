@@ -9,7 +9,7 @@ requires-python = ">=3.14.2,<3.15"
 dependencies = [
     "homeassistant>=2026.1.0",
     "pytz>=2025.2,<2026",
-    "pyomie==1.2.2",
+    "pyomie==1.2.3",
 ]
 
 [tool.uv]
