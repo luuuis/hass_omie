@@ -1,0 +1,33 @@
+name: integration test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    paths:
+      - docker-compose.yml
+      - config/configuration.yaml
+      - custom_components/**
+      - tests/integration/**
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/integration-test.yaml
+  schedule:
+    # 13:30 UTC is after OMIE publishes tomorrow's prices (~13:00 CET), so the
+    # nightly run also checks tomorrow's values.
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+jobs:
+  integration-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version-file: .tool-versions
+          enable-cache: true
+      - name: Run Home Assistant and check the OMIE sensors
+        run: uv run --only-group integration-test pytest tests/integration -v

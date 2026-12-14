@@ -83,6 +83,10 @@ This installs a matching Python version and the project dependencies into `.venv
 
 To try the integration in a local Home Assistant instance, run `docker compose up` and open http://localhost:9123.
 
+To test the integration against the Home Assistant version in `docker-compose.yml`, run
+`uv run --only-group integration-test pytest tests/integration`. It starts a throwaway Home Assistant container, adds the integration and checks that
+the sensors have prices for the current hour, today and (after 14:00 CET) tomorrow. It needs Docker and internet access.
+
 ## Contributors
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
