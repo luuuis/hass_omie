@@ -10,8 +10,8 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.util import utcnow
 
-from .const import DOMAIN, CET
-from .coordinator import spot_price, OMIEDailyCoordinator, DateFactory
+from .const import CET, DOMAIN
+from .coordinator import OMIEDailyCoordinator, spot_price
 from .model import OMIECoordinators, OMIESources
 
 _LOGGER = logging.getLogger(__name__)
@@ -32,21 +32,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # These are asking to be rewritten into coordinators that do 3 fetches for each
     # OMIE source file: previous, current and next day.
 
-    spot = OMIEDailyCoordinator(hass,
-                                "spot",
-                                market_updater=spot_price,
-                                market_date=cet_today)
+    spot = OMIEDailyCoordinator(
+        hass, "spot", market_updater=spot_price, market_date=cet_today
+    )
 
-    spot_next = OMIEDailyCoordinator(hass,
-                                     "spot_next",
-                                     market_updater=spot_price,
-                                     market_date=cet_tomorrow,
-                                     none_before="13:30")
+    spot_next = OMIEDailyCoordinator(
+        hass,
+        "spot_next",
+        market_updater=spot_price,
+        market_date=cet_tomorrow,
+        none_before="13:30",
+    )
 
-    spot_previous = OMIEDailyCoordinator(hass,
-                                         "spot_previous",
-                                         market_updater=spot_price,
-                                         market_date=cet_yesterday)
+    spot_previous = OMIEDailyCoordinator(
+        hass, "spot_previous", market_updater=spot_price, market_date=cet_yesterday
+    )
 
     hass.data[DOMAIN] = OMIECoordinators(
         spot=OMIESources(today=spot, tomorrow=spot_next, yesterday=spot_previous),

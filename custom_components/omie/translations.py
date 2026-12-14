@@ -1,9 +1,7 @@
-from typing import NamedTuple, TypeVar, Generic
-
-T = TypeVar('T')
+from typing import NamedTuple
 
 
-class Translated(Generic[T]):
+class Translated[T]:
     en: T
     es: T
     pt: T
@@ -17,8 +15,8 @@ class Translated(Generic[T]):
     @staticmethod
     def lang(locale: str) -> str:
         """Returns the best language for the provided locale string (e.g. `en-GB`)."""
-        lang = locale.split('-')[0]
-        return lang if lang in ['en', 'es', 'pt'] else 'en'
+        lang = locale.split("-")[0]
+        return lang if lang in ["en", "es", "pt"] else "en"
 
     def get_all(self, locale: str) -> T:
         """Returns the translations for the given lang or the default language if lang is unknown."""
@@ -27,6 +25,7 @@ class Translated(Generic[T]):
 
 class EntityNames(NamedTuple):
     """Translations used by the sensors."""
+
     spot_price_es: str
     spot_price_pt: str
     spot_price_es_tomorrow: str
@@ -35,6 +34,7 @@ class EntityNames(NamedTuple):
 
 class DeviceNames(NamedTuple):
     """Translations used by the Device."""
+
     device_manufacturer: str
     device_name: str
     device_model: str

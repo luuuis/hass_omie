@@ -1,4 +1,5 @@
 """OMIE constants."""
+
 from typing import Final
 
 import pytz

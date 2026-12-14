@@ -13,9 +13,12 @@ _LOGGER = logging.getLogger(__name__)
 
 class OMIEConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """OMIE config flow."""
+
     VERSION = 1
 
-    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
         if self._async_current_entries():
             return self.async_abort(reason="single_instance_allowed")
 

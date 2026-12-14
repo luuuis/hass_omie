@@ -53,6 +53,6 @@ jobs:
             echo ""
             echo "$NOTES"
           } > NEW_NOTES.md
-      
+
           # Update the release
           gh release edit "$TAG_NAME" --notes-file NEW_NOTES.md
