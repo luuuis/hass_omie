@@ -1,3 +1,24 @@
 {
-  "extends": ["github>luuuis/renovate-config"]
+  "extends": [
+    "github>luuuis/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Dev Home Assistant image: always automerge",
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Raise the minimum versions in the OMIE integration's manifest",
+      "matchManagers": [
+        "homeassistant-manifest"
+      ],
+      "matchFileNames": [
+        "custom_components/omie/manifest.json"
+      ],
+      "rangeStrategy": "bump"
+    }
+  ]
 }
