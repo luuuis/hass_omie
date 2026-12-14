@@ -1,0 +1,27 @@
+name: smoke test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    paths:
+      - docker-compose.yml
+      - config/configuration.yaml
+      - custom_components/**
+      - tests/smoke/**
+      - .github/workflows/smoke-test.yaml
+  schedule:
+    # 13:30 UTC is after OMIE publishes tomorrow's prices (~13:00 CET), so the
+    # nightly run also checks tomorrow's values.
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run Home Assistant and check the OMIE sensors
+        run: python3 tests/smoke/smoke_test.py

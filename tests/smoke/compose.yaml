@@ -1,0 +1,13 @@
+# Overrides docker-compose.yml for the smoke test: a throwaway in-memory config
+# dir, read-only integration code, and a separate container name and port so it
+# doesn't clash with a running dev instance.
+services:
+  home-assistant:
+    container_name: homeassistant_omie_smoke
+    ports: !override
+      - "${HA_SMOKE_PORT:-9124}:8123"
+    volumes: !override
+      - type: tmpfs
+        target: /config
+      - ./config/configuration.yaml:/config/configuration.yaml:ro
+      - ./custom_components:/config/custom_components:ro

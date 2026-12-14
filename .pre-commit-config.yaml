@@ -5,6 +5,7 @@ repos:
       - id: check-json
       - id: check-toml
       - id: check-yaml
+        args: [--unsafe] # allow custom tags like Compose's !override
       - id: end-of-file-fixer
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
