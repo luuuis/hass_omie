@@ -4,7 +4,7 @@ Adds the OMIE integration through its config flow and checks that the spot price
 sensors have values for the current hour, today and (once published) tomorrow.
 Talks to the real OMIE website, so it needs network access.
 
-Run with: uv run --only-group integration_test pytest tests/integration
+Run with: uv run --only-group integration-test pytest tests/integration
 """
 
 from __future__ import annotations

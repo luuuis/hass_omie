@@ -30,4 +30,4 @@ jobs:
           version-file: .tool-versions
           enable-cache: true
       - name: Run Home Assistant and check the OMIE sensors
-        run: uv run --only-group integration_test pytest tests/integration -v
+        run: uv run --only-group integration-test pytest tests/integration -v
