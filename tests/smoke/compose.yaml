@@ -1,13 +1,18 @@
 # Overrides docker-compose.yml for the smoke test: a throwaway in-memory config
-# dir, read-only integration code, and a separate container name and port so it
-# doesn't clash with a running dev instance.
+# dir, read-only integration code, a random host port and a healthcheck so that
+# `docker compose up --wait` returns once Home Assistant is serving its API.
 services:
   home-assistant:
     container_name: homeassistant_omie_smoke
     ports: !override
-      - "${HA_SMOKE_PORT:-9124}:8123"
+      - "8123"
     volumes: !override
       - type: tmpfs
         target: /config
       - ./config/configuration.yaml:/config/configuration.yaml:ro
       - ./custom_components:/config/custom_components:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8123/api/onboarding"]
+      interval: 5s
+      timeout: 5s
+      retries: 60

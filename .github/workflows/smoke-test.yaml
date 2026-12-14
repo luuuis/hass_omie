@@ -23,5 +23,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version-file: .tool-versions
+          enable-cache: true
       - name: Run Home Assistant and check the OMIE sensors
-        run: python3 tests/smoke/smoke_test.py
+        run: uv run --only-group smoke pytest tests/smoke -v
