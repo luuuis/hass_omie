@@ -16,9 +16,6 @@ dependencies = [
 # This is a Home Assistant custom component, loaded from custom_components/ by HA.
 # There is nothing to build or install: uv only manages the dev environment.
 package = false
-# pytest-homeassistant-custom-component pins its own pytest, older than the one the
-# integration test uses; the two groups are only ever installed separately.
-conflicts = [[{ group = "test" }, { group = "integration-test" }]]
 
 [dependency-groups]
 dev = [
@@ -26,7 +23,9 @@ dev = [
 ]
 integration-test = [
     "dirty-equals>=0.11",
-    "pytest>=9.2.0",
+    # pytest-homeassistant-custom-component (in `test`) pins pytest exactly; this
+    # range must include that version so both groups resolve together.
+    "pytest>=9.0.3",
     "pytest-docker>=3.2.6",
     "requests>=2.34.2",
 ]

@@ -19,6 +19,16 @@
         "custom_components/omie/manifest.json"
       ],
       "rangeStrategy": "bump"
+    },
+    {
+      "description": "pytest's version is set by pytest-homeassistant-custom-component's exact pin; it moves when that package is updated",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchPackageNames": [
+        "pytest"
+      ],
+      "enabled": false
     }
   ]
 }
