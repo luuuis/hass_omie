@@ -5,7 +5,7 @@ description = "OMIE Home Assistant integration"
 authors = [{ name = "Luis Miranda", email = "sleepy.gate8799@fastmail.com" }]
 license = { text = "GNU General Public License v3.0" }
 readme = "README.md"
-requires-python = ">=3.14.2,<3.15"
+requires-python = ">=3.14.2,<3.16"
 dependencies = [
     "homeassistant>=2026.1.0",
     "pytz>=2025.2,<2026",
