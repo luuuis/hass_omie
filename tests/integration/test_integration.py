@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 import requests
+from dirty_equals import HasLen, IsNumber, IsStr
 
 # OMIE publishes the next day's day-ahead prices at around 13:00 CET.
 TOMORROW_PUBLISHED_AFTER_HOUR_CET = 14
@@ -42,32 +43,28 @@ def omie_entry(ha: requests.Session, ha_url: str) -> dict[str, Any]:
     return result.json()
 
 
-def is_number(value: Any) -> bool:
-    try:
-        float(value)
-    except TypeError, ValueError:
-        return False
-    return True
+# Sensor states are strings; the current hour's price must parse as a number.
+NUMERIC_STATE = IsStr(regex=r"-?\d+(\.\d+)?")
 
 
-def problems(state: dict[str, Any] | None, expect_tomorrow: bool) -> list[str]:
-    """Return what's wrong with a sensor state, or an empty list if it is good."""
-    if state is None:
-        return ["entity does not exist"]
-    attrs = state["attributes"]
-    found = []
-    if not is_number(state["state"]):
-        found.append(f"current hour state is {state['state']!r}")
-    if not attrs.get("today_hours"):
-        found.append("today_hours is empty")
-    if not is_number(attrs.get("today_average")):
-        found.append(f"today_average is {attrs.get('today_average')!r}")
+def expected_values(expect_tomorrow: bool) -> dict[str, Any]:
+    """A price for the current hour, today and, if expected, tomorrow."""
+    expected = {
+        "state": NUMERIC_STATE,
+        "today_hours": HasLen(1, ...),
+        "today_average": IsNumber,
+    }
     if expect_tomorrow:
-        if not attrs.get("tomorrow_hours"):
-            found.append("tomorrow_hours is empty")
-        if not is_number(attrs.get("tomorrow_average")):
-            found.append(f"tomorrow_average is {attrs.get('tomorrow_average')!r}")
-    return found
+        expected |= {"tomorrow_hours": HasLen(1, ...), "tomorrow_average": IsNumber}
+    return expected
+
+
+def observed_values(state: dict[str, Any] | None, keys: list[str]) -> dict[str, Any]:
+    """Pick the checked values out of a state, as a plain dict for pytest's diff."""
+    if state is None:
+        return {"state": "<entity does not exist>"}
+    values = {"state": state["state"]} | state["attributes"]
+    return {key: values.get(key) for key in keys}
 
 
 @pytest.mark.usefixtures("omie_entry")
@@ -77,7 +74,9 @@ def problems(state: dict[str, Any] | None, expect_tomorrow: bool) -> list[str]:
 def test_sensor_has_prices(
     entity_id: str, ha: requests.Session, ha_url: str, docker_services
 ) -> None:
-    expect_tomorrow = datetime.now(CET).hour >= TOMORROW_PUBLISHED_AFTER_HOUR_CET
+    expected = expected_values(
+        expect_tomorrow=datetime.now(CET).hour >= TOMORROW_PUBLISHED_AFTER_HOUR_CET
+    )
 
     def get_state() -> dict[str, Any] | None:
         resp = ha.get(f"{ha_url}/api/states/{entity_id}")
@@ -86,12 +85,14 @@ def test_sensor_has_prices(
         resp.raise_for_status()
         return resp.json()
 
-    # Wait for the first OMIE fetch, then assert once more for a precise message.
+    def observed() -> dict[str, Any]:
+        return observed_values(get_state(), list(expected))
+
+    # Wait for the first OMIE fetch, then assert once more for pytest's diff.
     with contextlib.suppress(Exception):  # pytest-docker raises a bare Exception
         docker_services.wait_until_responsive(
-            check=lambda: not problems(get_state(), expect_tomorrow),
+            check=lambda: observed() == expected,
             timeout=SENSOR_TIMEOUT,
             pause=5.0,
         )
-    state = get_state()
-    assert not problems(state, expect_tomorrow), state
+    assert observed() == expected
