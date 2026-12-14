@@ -1,8 +1,7 @@
-"""Fixtures for the smoke test: Home Assistant from docker-compose.yml via pytest-docker."""
+"""Fixtures for the integration test: Home Assistant from docker-compose.yml via pytest-docker."""
 
 from __future__ import annotations
 
-import os
 import subprocess
 from pathlib import Path
 
@@ -10,16 +9,15 @@ import pytest
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJECT_NAME = "omie-smoke"
+PROJECT_NAME = "omie-integration-test"
 SERVICE = "home-assistant"
 
 
 def compose_files() -> list[str]:
-    files = [ROOT / "docker-compose.yml", ROOT / "tests/smoke/compose.yaml"]
-    # Optional extra Compose files (os.pathsep-separated), e.g. to add proxy settings.
-    extra = os.environ.get("HA_SMOKE_EXTRA_COMPOSE", "")
-    files += [Path(f).resolve() for f in extra.split(os.pathsep) if f]
-    return [str(f) for f in files]
+    return [
+        str(ROOT / "docker-compose.yml"),
+        str(ROOT / "tests/integration/compose.yaml"),
+    ]
 
 
 @pytest.fixture(scope="session")
@@ -48,9 +46,9 @@ def ha(ha_url: str) -> requests.Session:
         f"{ha_url}/api/onboarding/users",
         json={
             "client_id": client_id,
-            "name": "Smoke Test",
-            "username": "smoke",
-            "password": "smoke-test-password",
+            "name": "Integration Test",
+            "username": "integration-test",
+            "password": "integration-test-password",
             "language": "en",
         },
     )

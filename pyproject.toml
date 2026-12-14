@@ -21,7 +21,7 @@ package = false
 dev = [
     "pre-commit>=4.7.0",
 ]
-smoke = [
+integration_test = [
     "pytest>=9.2.0",
     "pytest-docker>=3.2.6",
     "requests>=2.34.2",

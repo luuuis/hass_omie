@@ -964,7 +964,7 @@ dependencies = [
 dev = [
     { name = "pre-commit" },
 ]
-smoke = [
+integration-test = [
     { name = "pytest" },
     { name = "pytest-docker" },
     { name = "requests" },
@@ -979,7 +979,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [{ name = "pre-commit", specifier = ">=4.7.0" }]
-smoke = [
+integration-test = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-docker", specifier = ">=3.2.6" },
     { name = "requests", specifier = ">=2.34.2" },
