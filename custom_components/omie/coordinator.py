@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from typing import TypeVar
 
 from aiohttp import ClientSession
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HassJob, HassJobType, HomeAssistant, callback
 from homeassistant.helpers import event
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -59,6 +60,7 @@ class OMIEDailyCoordinator(DataUpdateCoordinator[OMIEResults[_DataT] | None]):
     def __init__(
         self,
         hass: HomeAssistant,
+        config_entry: ConfigEntry,
         name: str,
         market_updater: Callable[[ClientSession, DateFactory], UpdateMethod[_DataT]],
         market_date: Callable[[], date],
@@ -68,6 +70,7 @@ class OMIEDailyCoordinator(DataUpdateCoordinator[OMIEResults[_DataT] | None]):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=config_entry,
             name=f"{DOMAIN}.{name}",
             update_interval=update_interval,
             update_method=market_updater(async_get_clientsession(hass), market_date),

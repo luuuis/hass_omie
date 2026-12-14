@@ -1,0 +1,27 @@
+name: unit test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    paths:
+      - custom_components/**
+      - tests/unit/**
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/unit-test.yaml
+  workflow_dispatch:
+
+jobs:
+  unit-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version-file: .tool-versions
+          enable-cache: true
+      - name: Run the unit tests
+        run: uv run --group test pytest tests/unit -v
