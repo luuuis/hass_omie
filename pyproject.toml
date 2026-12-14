@@ -1,21 +1,23 @@
-[tool.poetry]
+[project]
 name = "hass-omie"
 version = "2.1.2"
 description = "OMIE Home Assistant integration"
-authors = ["Luis Miranda <sleepy.gate8799@fastmail.com>"]
-license = "GNU General Public License v3.0"
+authors = [{ name = "Luis Miranda", email = "sleepy.gate8799@fastmail.com" }]
+license = { text = "GNU General Public License v3.0" }
 readme = "README.md"
-
-packages = [
-    { include = "omie", from = "custom_components" },
+requires-python = ">=3.14.2,<3.15"
+dependencies = [
+    "homeassistant>=2026.1.0",
+    "pytz>=2025.2,<2026",
+    "pyomie==1.2.2",
 ]
 
-[tool.poetry.dependencies]
-python = ">=3.14.2,<3.15"
-homeassistant = ">=2026.1.0"
-pytz = "^2025.2"
-pyomie = "1.2.2"
+[tool.uv]
+# This is a Home Assistant custom component, loaded from custom_components/ by HA.
+# There is nothing to build or install: uv only manages the dev environment.
+package = false
 
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+]

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Set up a development environment: Python deps (via uv) and pre-commit hooks.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "uv is not installed. See https://docs.astral.sh/uv/getting-started/installation/" >&2
+  exit 1
+fi
+
+echo "==> Installing Python and dependencies"
+uv sync
+
+echo "==> Installing pre-commit hooks"
+uv run pre-commit install --install-hooks
+
+echo "==> Done. Run 'uv run pre-commit run --all-files' to check the whole repo."

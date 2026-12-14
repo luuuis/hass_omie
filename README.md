@@ -70,6 +70,19 @@ following button.
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=omie)
 
 <!-- ha-marketplace:exclude-start -->
+## Development
+
+This project uses [uv](https://docs.astral.sh/uv/) to manage Python and dependencies. With uv installed, run:
+
+```sh
+script/setup
+```
+
+This installs a matching Python version and the project dependencies into `.venv`, and sets up the
+[pre-commit](https://pre-commit.com) hooks. To run the hooks against all files: `uv run pre-commit run --all-files`.
+
+To try the integration in a local Home Assistant instance, run `docker compose up` and open http://localhost:9123.
+
 ## Contributors
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
