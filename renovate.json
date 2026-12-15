@@ -21,6 +21,14 @@
       "rangeStrategy": "bump"
     },
     {
+      "description": "pyomie should match the version Home Assistant core pins (hassfest rejects anything else). Open one PR for the manifest and pyproject.toml, but never automerge it: close the PR until core catches up, then reopen it from the Dependency Dashboard",
+      "matchPackageNames": [
+        "pyomie"
+      ],
+      "groupName": "pyomie",
+      "automerge": false
+    },
+    {
       "description": "pytest's version is set by pytest-homeassistant-custom-component's exact pin; it moves when that package is updated",
       "matchManagers": [
         "pep621"
