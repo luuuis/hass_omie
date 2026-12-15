@@ -10,7 +10,7 @@ jobs:
   validate:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: "actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e" # v2
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7
       - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master
         # TEMPORARY: core still pins pyomie==1.1.3, so hassfest rejects pyomie>=1.2.2.
         # Remove once a HA release (beta or stable) ships with pyomie>=1.2.2.
