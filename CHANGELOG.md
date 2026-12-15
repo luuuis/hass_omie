@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.3](https://github.com/luuuis/hass_omie/compare/v2.1.2...v2.1.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency pyomie to v1.2.4 ([#154](https://github.com/luuuis/hass_omie/issues/154)) ([88fd210](https://github.com/luuuis/hass_omie/commit/88fd210dc986c9cda6bcc15b013f45c1be1d6467))
+* retry setup when omie.es is down at startup ([#147](https://github.com/luuuis/hass_omie/issues/147)) ([7e37564](https://github.com/luuuis/hass_omie/commit/7e375649c19fbfc5bf3a2ee61b43e87ed59ef312))
+* vendor pyomie to decouple from version required in Home Assistant ([#155](https://github.com/luuuis/hass_omie/issues/155)) ([66660d8](https://github.com/luuuis/hass_omie/commit/66660d801c942b4f4af37bca3c934d04d9587058))
+
+
+### Documentation
+
+* replace HACS with the Marketplace and add CONTRIBUTING.md ([#157](https://github.com/luuuis/hass_omie/issues/157)) ([208c149](https://github.com/luuuis/hass_omie/commit/208c149c3202e2b307f995677b92f7745de289b3))
+
 ## [2.1.2](https://github.com/luuuis/hass_omie/compare/v2.1.1...v2.1.2) (2026-12-13)
 
 
