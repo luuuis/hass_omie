@@ -73,7 +73,7 @@ async def async_setup_entry(
             )
 
             @callback
-            def update() -> None:
+            def update(write_state: bool = True) -> None:
                 """Update this sensor's state."""
                 today_data = self._sources.today.data
                 tomorrow_data = self._sources.tomorrow.data
@@ -133,7 +133,8 @@ async def async_setup_entry(
                     else None,
                 }
 
-                self.async_schedule_update_ha_state()
+                if write_state:
+                    self.async_schedule_update_ha_state()
 
             async def handle_core_config_update(event) -> None:
                 if "time_zone" in event.data:
@@ -151,6 +152,10 @@ async def async_setup_entry(
             self.async_on_remove(self._sources.tomorrow.async_add_listener(update))
             self.async_on_remove(self._sources.yesterday.async_add_listener(update))
 
+            # the coordinators already hold data from their first refresh, so set
+            # the initial state now; HA writes it once this method returns.
+            update(write_state=False)
+
     sensors = [
         PriceEntity(
             sources=coordinators.spot,
@@ -167,10 +172,6 @@ async def async_setup_entry(
     ]
 
     async_add_entities(sensors, update_before_add=True)
-    for c in [coordinators.spot]:
-        await c.today.async_config_entry_first_refresh()
-        await c.tomorrow.async_config_entry_first_refresh()
-        await c.yesterday.async_config_entry_first_refresh()
 
     return True
 
