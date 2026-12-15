@@ -1,6 +1,6 @@
 [project]
 name = "hass-omie"
-version = "2.1.2"
+version = "2.1.3"
 description = "OMIE Home Assistant integration"
 authors = [{ name = "Luis Miranda", email = "sleepy.gate8799@fastmail.com" }]
 license = { text = "GNU General Public License v3.0" }
