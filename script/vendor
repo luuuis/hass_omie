@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Copy the pyomie version pinned in uv.lock into custom_components/omie/_vendor, which is not
+# checked in. Does nothing if that version is already there; delete _vendor to force a new copy.
+# Git hooks run it after pulls and checkouts (see .pre-commit-config.yaml).
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+dest=custom_components/omie/_vendor
+
+pinned=$(awk -F'"' '/^name = /{name=$2} /^version = / && name=="pyomie" {print $2; exit}' uv.lock)
+current=$(awk -F'"' '/^__version__ = /{print $2; exit}' "$dest/pyomie/__init__.py" 2>/dev/null || true)
+if [[ -n $pinned && $pinned == "$current" ]]; then
+  echo "pyomie $current is already in $dest"
+  exit 0
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# A throwaway environment, so that pyomie never ends up in .venv, where it would hide a
+# missing or broken copy. uv checks the download against the hashes in uv.lock.
+UV_PROJECT_ENVIRONMENT="$tmp/venv" uv sync --quiet --locked --only-group vendor
+site_packages=$(echo "$tmp"/venv/lib/python*/site-packages)
+
+# Put the copy together first, so that an interrupted run can't leave half of it in place.
+mkdir "$tmp/_vendor"
+touch "$tmp/_vendor/__init__.py"
+cp -R "$site_packages/pyomie" "$tmp/_vendor/"
+cp "$site_packages"/pyomie-*.dist-info/licenses/LICENSE "$tmp/_vendor/pyomie/"
+rm -rf "$dest"
+mv "$tmp/_vendor" "$dest"
+
+echo "Vendored pyomie $pinned into $dest"

@@ -9,7 +9,6 @@ requires-python = ">=3.14.2,<3.16"
 dependencies = [
     "homeassistant>=2026.1.0",
     "pytz",
-    "pyomie==1.2.4",
 ]
 
 [tool.uv]
@@ -32,6 +31,10 @@ integration-test = [
 test = [
     "pytest-homeassistant>=2026.12.2",
 ]
+# Copied into the integration by script/vendor, not installed in the dev environment.
+vendor = [
+    "pyomie==1.2.4",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
@@ -39,3 +42,8 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 # Keep the respx plugin from importing httpx before Home Assistant installs its httpx alias.
 addopts = "-p no:respx"
+
+[tool.ruff.lint.isort]
+# Ruff only recognises modules that exist, and the vendored pyomie isn't checked in. Without
+# this, import sorting depends on whether script/vendor has run.
+known-first-party = ["custom_components"]

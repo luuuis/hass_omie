@@ -29,10 +29,16 @@ jobs:
     if: needs.release-please.outputs.release_created == 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version-file: .tool-versions
+      - name: Vendor pyomie
+        run: script/vendor
       - name: Create Release ZIP
-        env:
-          GITHUB_TOKEN: ${{ secrets.MY_RELEASE_PLEASE_TOKEN }}
-        run: git archive --format=zip --output=hass_omie.zip ${{ needs.release-please.outputs.sha }}:custom_components/omie
+        working-directory: custom_components/omie
+        run: zip -r "$GITHUB_WORKSPACE/hass_omie.zip" .
       - name: Upload Release ZIP
         env:
           GITHUB_TOKEN: ${{ secrets.MY_RELEASE_PLEASE_TOKEN }}

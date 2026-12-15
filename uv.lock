@@ -1115,7 +1115,6 @@ version = "2.1.2"
 source = { virtual = "." }
 dependencies = [
     { name = "homeassistant" },
-    { name = "pyomie" },
     { name = "pytz" },
 ]
 
@@ -1132,11 +1131,13 @@ integration-test = [
 test = [
     { name = "pytest-homeassistant" },
 ]
+vendor = [
+    { name = "pyomie" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.1.0" },
-    { name = "pyomie", specifier = "==1.2.4" },
     { name = "pytz" },
 ]
 
@@ -1149,6 +1150,7 @@ integration-test = [
     { name = "requests", specifier = ">=2.34.2" },
 ]
 test = [{ name = "pytest-homeassistant", specifier = ">=2026.12.2" }]
+vendor = [{ name = "pyomie", specifier = "==1.2.4" }]
 
 [[package]]
 name = "home-assistant-bluetooth"

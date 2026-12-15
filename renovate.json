@@ -11,14 +11,15 @@
       "automerge": true
     },
     {
-      "description": "Raise the minimum versions in the OMIE integration's manifest",
+      "description": "pyomie ships in the release ZIP: use fix(deps) so that release-please releases each update. Never automerge it: the squash commit message should say what the update fixes in this integration, as it ends up in the changelog",
       "matchManagers": [
-        "homeassistant-manifest"
+        "pep621"
       ],
-      "matchFileNames": [
-        "custom_components/omie/manifest.json"
+      "matchPackageNames": [
+        "pyomie"
       ],
-      "rangeStrategy": "bump"
+      "semanticCommitType": "fix",
+      "automerge": false
     },
     {
       "description": "pytest's version is set by pytest-homeassistant's exact pin; it moves when that package is updated",

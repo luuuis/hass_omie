@@ -12,12 +12,12 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.util import utcnow
-from pyomie.model import OMIEResults
 from pytest_homeassistant.common import (
     MockConfigEntry,
     async_fire_time_changed,
 )
 
+from custom_components.omie._vendor.pyomie.model import OMIEResults
 from custom_components.omie.const import DOMAIN
 
 # 13:00 CET, before the day-ahead results come out at 13:30, so only today's and
