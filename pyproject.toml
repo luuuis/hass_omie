@@ -23,8 +23,8 @@ dev = [
 ]
 integration-test = [
     "dirty-equals>=0.11",
-    # pytest-homeassistant (in `test`) pins pytest exactly; this
-    # range must include that version so both groups resolve together.
+    # pytest-homeassistant (in `test`) pins pytest exactly; this range must
+    # include that version so both groups resolve together.
     "pytest>=9.0.3",
     "pytest-docker>=3.2.6",
     "requests>=2.34.2",
