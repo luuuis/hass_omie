@@ -29,7 +29,7 @@
       "automerge": false
     },
     {
-      "description": "pytest's version is set by pytest-homeassistant-custom-component's exact pin; it moves when that package is updated",
+      "description": "pytest's version is set by pytest-homeassistant's exact pin; it moves when that package is updated",
       "matchManagers": [
         "pep621"
       ],

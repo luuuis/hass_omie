@@ -10,7 +10,10 @@ on:
       - tests/unit/**
       - pyproject.toml
       - uv.lock
-      - .github/workflows/unit-test.yaml
+      - .tool-versions
+      # Any workflow change, including action updates from Renovate, gets a
+      # unit test run before it merges.
+      - .github/workflows/**
   workflow_dispatch:
 
 jobs:
