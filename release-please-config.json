@@ -4,7 +4,12 @@
   "packages": {
     ".": {
       "extra-files": [
-        "custom_components/omie/manifest.json"
+        "custom_components/omie/manifest.json",
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='hass-omie')].version"
+        }
       ]
     }
   }
