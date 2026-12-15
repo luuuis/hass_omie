@@ -40,7 +40,7 @@ General notes regarding the sensors:
 ## Installation
 
 Install the integration from the [Marketplace](https://www.home-assistant.io/integrations/marketplace/), which is built
-into Home Assistant 2026.11 and newer and replaces HACS.
+into Home Assistant 2026.11 and newer.
 
 [Open this integration in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_omie&category=integration) and select **Install**, or add it by hand:
 
@@ -48,9 +48,6 @@ into Home Assistant 2026.11 and newer and replaces HACS.
 1. Under **GitHub link**, enter `https://github.com/luuuis/hass_omie` and select **Add**. Home Assistant asks you to
    connect your GitHub account if you haven't already.
 1. Open OMIE in the list and select **Install**.
-
-If you installed the integration using HACS, updating to Home Assistant 2026.11 or newer moves it to the Marketplace.
-There is no need to reinstall it.
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
