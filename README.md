@@ -1,4 +1,4 @@
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/luuuis/hass_omie?label=Latest%20release&style=for-the-badge)](https://github.com/luuuis/hass_omie/releases) [![GitHub all releases](https://img.shields.io/github/downloads/luuuis/hass_omie/total?style=for-the-badge)](https://github.com/luuuis/hass_omie/releases)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-Install-18BCF2.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_omie&category=integration) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/luuuis/hass_omie?label=Latest%20release&style=for-the-badge)](https://github.com/luuuis/hass_omie/releases) [![GitHub all releases](https://img.shields.io/github/downloads/luuuis/hass_omie/total?style=for-the-badge)](https://github.com/luuuis/hass_omie/releases)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-2-orange.svg?style=for-the-badge)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -40,11 +40,9 @@ General notes regarding the sensors:
 ## Installation
 
 Install the integration from the [Marketplace](https://www.home-assistant.io/integrations/marketplace/), which is built
-into Home Assistant 2026.11 and newer and replaces HACS. Click the following button to open it there:
+into Home Assistant 2026.11 and newer and replaces HACS.
 
-[![Open this integration in the Marketplace of your Home Assistant instance.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_omie&category=integration)
-
-Or add it by hand:
+[Open this integration in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_omie&category=integration) and select **Install**, or add it by hand:
 
 1. Go to **Settings** > **Marketplace** and select **Add from link**.
 1. Under **GitHub link**, enter `https://github.com/luuuis/hass_omie` and select **Add**. Home Assistant asks you to
