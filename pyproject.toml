@@ -23,16 +23,19 @@ dev = [
 ]
 integration-test = [
     "dirty-equals>=0.11",
-    # pytest-homeassistant-custom-component (in `test`) pins pytest exactly; this
-    # range must include that version so both groups resolve together.
+    # pytest-homeassistant (in `test`) pins pytest exactly; this range must
+    # include that version so both groups resolve together.
     "pytest>=9.0.3",
     "pytest-docker>=3.2.6",
     "requests>=2.34.2",
 ]
 test = [
-    "pytest-homeassistant-custom-component>=0.13.375",
+    "pytest-homeassistant>=2026.12.2",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Keep the respx plugin from importing httpx before Home Assistant installs its httpx alias.
+addopts = "-p no:respx"
