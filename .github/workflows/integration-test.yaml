@@ -12,7 +12,10 @@ on:
       - tests/integration/**
       - pyproject.toml
       - uv.lock
-      - .github/workflows/integration-test.yaml
+      - .tool-versions
+      # Any workflow change, including action updates from Renovate, gets an
+      # integration run before it merges.
+      - .github/workflows/**
   schedule:
     # 13:30 UTC is after OMIE publishes tomorrow's prices (~13:00 CET), so the
     # nightly run also checks tomorrow's values.
