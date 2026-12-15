@@ -1,4 +1,4 @@
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-yellow.svg?style=for-the-badge)](https://github.com/custom-components/hacs) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/luuuis/hass_omie?label=Latest%20release&style=for-the-badge)](https://github.com/luuuis/hass_omie/releases) [![GitHub all releases](https://img.shields.io/github/downloads/luuuis/hass_omie/total?style=for-the-badge)](https://github.com/luuuis/hass_omie/releases)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-Install-18BCF2.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_omie&category=integration) [![GitHub release (latest by date)](https://img.shields.io/github/v/release/luuuis/hass_omie?label=Latest%20release&style=for-the-badge)](https://github.com/luuuis/hass_omie/releases) [![GitHub all releases](https://img.shields.io/github/downloads/luuuis/hass_omie/total?style=for-the-badge)](https://github.com/luuuis/hass_omie/releases)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-2-orange.svg?style=for-the-badge)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
@@ -7,12 +7,11 @@
 
 ## Features
 
-Pulls data from [OMIE](https://www.omie.es/en) into Home Assistant. OMIE is the nominated electricity market operator (
-NEMO)
-for managing the Iberian Peninsula's day-ahead and intraday electricity markets.
+Pulls data from [OMIE](https://www.omie.es/en) into Home Assistant. OMIE is the nominated electricity market operator
+(NEMO) for managing the Iberian Peninsula's day-ahead and intraday electricity markets.
 
 💶 Follow the day-ahead [Spot prices](https://www.omie.es/en/spot-hoy) for 🇵🇹 and 🇪🇸.  
-📈 Use sensor attributes to [graph hourly prices](https://github.com/luuuis/hass_omie/wiki/ApexChartsExamples).  
+📈 Use sensor attributes to [graph prices throughout the day](https://github.com/luuuis/hass_omie/wiki/ApexChartsExamples).  
 🧾 [Estimate your power bill](https://github.com/luuuis/hass_omie/wiki/Tarifários-Portugal) based on the spot prices.  
 💡 [Check out our Wiki](https://github.com/luuuis/hass_omie/wiki) for examples!
 
@@ -21,79 +20,47 @@ for managing the Iberian Peninsula's day-ahead and intraday electricity markets.
 
 ### Sensors
 
-Provides the following sensors containing daily and day-ahead values.
+Provides the following sensors, whose state is the price for the current 15-minute period.
 
-| Sensor                        | Unit  | Description                                                                                              |
-|-------------------------------|:-----:|----------------------------------------------------------------------------------------------------------|
-| `omie_spot_price_es`          | €/MWh | Marginal price for the current hour in Spain, determined in the day-ahead market of the previous day.    |
-| `omie_spot_price_pt`          | €/MWh | Marginal price for the current hour in Portugal, determined in the day-ahead market of the previous day. |
+| Sensor                      | Unit  | Description                                                                     |
+|-----------------------------|:-----:|---------------------------------------------------------------------------------|
+| `sensor.omie_spot_price_es` | €/MWh | Current marginal price in Spain, set in the previous day's day-ahead market.    |
+| `sensor.omie_spot_price_pt` | €/MWh | Current marginal price in Portugal, set in the previous day's day-ahead market. |
 
 General notes regarding the sensors:
 
-* Daily average and hourly values are available in each sensor's attributes.
+* Each sensor's attributes contain the 15-minute prices for today and tomorrow (`today_hours` and `tomorrow_hours`) and
+  the daily averages (`today_average` and `tomorrow_average`).
+* Tomorrow's prices are fetched from 13:30 CET, after OMIE publishes them.
+* The `today_provisional` and `tomorrow_provisional` attributes are `true` while any of that day's prices are missing. OMIE
+  days are in CET, so in Portugal the prices from 23:00 onwards are only known once the next day's are published.
 * Unwanted sensors may be disabled in each sensor's Settings after installation.
-* Sensors marked with a (P) contain **Provisional** values until the results of the last intraday market session are
-  published at around 10:30 PM on the day.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-Use [HACS](https://hacs.xyz) (preferred) or follow the manual instructions below.
+Install the integration from the [Marketplace](https://www.home-assistant.io/integrations/marketplace/), which is built
+into Home Assistant 2026.11 and newer.
 
-### Installation using HACS
+[Open this integration in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=luuuis&repository=hass_omie&category=integration) and select **Install**, or add it by hand:
 
-1. Open `Integrations` inside the HACS configuration.
-1. Click on the 3 dots in the top-right corner and select `Custom Repositories`.
-1. Paste in https://github.com/luuuis/hass_omie and select `Integration` as type.
-1. Once installation is complete, restart Home Assistant.
-
-<details>
-  <summary>Manual installation instructions</summary>
-
-### **Manual installation**
-
-1. Download `hass_omie.zip` from the latest release in https://github.com/luuuis/hass_omie/releases/latest
-2. Unzip into `<hass_folder>/config/custom_components`
-    ```shell
-    $ unzip hass_omie.zip -d <hass_folder>/custom_components/omie
-    ```
-3. Restart Home Assistant
-
-</details>
+1. Go to **Settings** > **Marketplace** and select **Add from link**.
+1. Under **GitHub link**, enter `https://github.com/luuuis/hass_omie` and select **Add**. Home Assistant asks you to
+   connect your GitHub account if you haven't already.
+1. Open OMIE in the list and select **Install**.
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-Go to the `Integrations` page, click `Add Integration` and select the OMIE Home Assistant Integration or click the
-following button.
+Go to **Settings** > **Devices & services**, select **Add integration** and search for OMIE, or click the following
+button.
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=omie)
 
 <!-- ha-marketplace:exclude-start -->
-## Development
+## Contributing
 
-This project uses [uv](https://docs.astral.sh/uv/) to manage Python and dependencies. With uv installed, run:
-
-```sh
-script/setup
-```
-
-This installs a matching Python version and the project dependencies into `.venv`, copies the OMIE client
-([pyomie](https://github.com/luuuis/pyomie)) into `custom_components/omie/_vendor`, and sets up the
-[pre-commit](https://pre-commit.com) hooks. To run the hooks against all files: `uv run pre-commit run --all-files`.
-
-The copy of pyomie is included in releases but not checked in, and the integration doesn't load without it. Git hooks update it
-after each pull or checkout. If you change the pyomie version yourself, run `uv lock` and then `script/vendor`.
-
-To try the integration in a local Home Assistant instance, run `docker compose up` and open http://localhost:9123.
-
-To test the integration against the Home Assistant version in `docker-compose.yml`, run
-`uv run --only-group integration-test pytest -p no:pytest_homeassistant tests/integration`. It starts a throwaway Home Assistant container, adds the integration and checks that
-the sensors have prices for the current hour, today and (after 14:00 CET) tomorrow. It needs Docker and internet access.
-`-p no:pytest_homeassistant` turns off the pytest plugin from the unit tests' dependencies, which blocks network access, in case it is installed.
-
-To run the unit tests, which use [pytest-homeassistant](https://github.com/home-assistant/core/tree/dev/packages/pytest-homeassistant)
-and need no network: `uv run --group test pytest tests/unit`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up a development environment and run the tests.
 
 ## Contributors
 
