@@ -23,6 +23,10 @@ on:
     - cron: "30 13 * * *"
   workflow_dispatch:
 
+env:
+  # Fail if uv.lock is out of date, instead of updating it and testing something else.
+  UV_LOCKED: "1"
+
 jobs:
   integration-test:
     runs-on: ubuntu-latest

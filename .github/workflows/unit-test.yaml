@@ -17,6 +17,10 @@ on:
       - .github/workflows/**
   workflow_dispatch:
 
+env:
+  # Fail if uv.lock is out of date, instead of updating it and testing something else.
+  UV_LOCKED: "1"
+
 jobs:
   unit-test:
     runs-on: ubuntu-latest
