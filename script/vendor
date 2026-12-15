@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copy the pyomie version pinned in uv.lock into custom_components/omie/_vendor, which is not
-# checked in. Run it after the pinned version changes.
+# checked in. Git hooks run it after pulls and checkouts (see .pre-commit-config.yaml).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

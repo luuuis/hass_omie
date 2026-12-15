@@ -1,3 +1,6 @@
+# The post-* hooks keep the vendored pyomie up to date after pulls and checkouts.
+default_install_hook_types: [pre-commit, post-merge, post-checkout, post-rewrite]
+default_stages: [pre-commit]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -18,3 +21,12 @@ repos:
     hooks:
       - id: ruff-check
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: vendor-pyomie
+        name: vendor pyomie
+        entry: script/vendor
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [post-merge, post-checkout, post-rewrite]

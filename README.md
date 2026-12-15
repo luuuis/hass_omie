@@ -82,8 +82,8 @@ This installs a matching Python version and the project dependencies into `.venv
 ([pyomie](https://github.com/luuuis/pyomie)) into `custom_components/omie/_vendor`, and sets up the
 [pre-commit](https://pre-commit.com) hooks. To run the hooks against all files: `uv run pre-commit run --all-files`.
 
-The copy of pyomie is included in releases but not checked in, and the integration doesn't load without it. After pulling a
-change to the pyomie version in `pyproject.toml`, run `script/vendor` to update it.
+The copy of pyomie is included in releases but not checked in, and the integration doesn't load without it. Git hooks update it
+after each pull or checkout. If you change the pyomie version yourself, run `uv lock` and then `script/vendor`.
 
 To try the integration in a local Home Assistant instance, run `docker compose up` and open http://localhost:9123.
 
