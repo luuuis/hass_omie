@@ -42,3 +42,8 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 # Keep the respx plugin from importing httpx before Home Assistant installs its httpx alias.
 addopts = "-p no:respx"
+
+[tool.ruff.lint.isort]
+# Ruff only recognises modules that exist, and the vendored pyomie isn't checked in. Without
+# this, import sorting depends on whether script/vendor has run.
+known-first-party = ["custom_components"]
