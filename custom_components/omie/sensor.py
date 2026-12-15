@@ -13,10 +13,10 @@ from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import slugify, utcnow
-from pyomie.model import OMIEResults, SpotData
-from pyomie.util import localize_quarter_hourly_data
 
 from . import OMIECoordinators
+from ._vendor.pyomie.model import OMIEResults, SpotData
+from ._vendor.pyomie.util import localize_quarter_hourly_data
 from .const import CET, DOMAIN
 from .model import OMIESources
 from .translations import DEVICE_NAMES, ENTITY_NAMES

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Copy the pyomie version pinned in uv.lock into custom_components/omie/_vendor, which is not
+# checked in. Run it after the pinned version changes.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+dest=custom_components/omie/_vendor
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# A throwaway environment, so that pyomie never ends up in .venv, where it would hide a
+# missing or broken copy. uv checks the download against the hashes in uv.lock.
+UV_PROJECT_ENVIRONMENT="$tmp/venv" uv sync --quiet --locked --only-group vendor
+site_packages=$(echo "$tmp"/venv/lib/python*/site-packages)
+
+rm -rf "$dest"
+mkdir -p "$dest"
+touch "$dest/__init__.py"
+cp -R "$site_packages/pyomie" "$dest/"
+cp "$site_packages"/pyomie-*.dist-info/licenses/LICENSE "$dest/pyomie/"
+
+echo "Vendored $(basename "$site_packages"/pyomie-*.dist-info .dist-info) into $dest"

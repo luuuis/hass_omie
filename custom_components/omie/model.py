@@ -4,7 +4,8 @@ import logging
 from typing import NamedTuple
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
-from pyomie.model import OMIEResults
+
+from ._vendor.pyomie.model import OMIEResults
 
 _LOGGER = logging.getLogger(__name__)
 

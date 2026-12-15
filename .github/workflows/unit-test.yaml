@@ -10,6 +10,7 @@ on:
       - tests/unit/**
       - pyproject.toml
       - uv.lock
+      - script/vendor
       - .tool-versions
       # Any workflow change, including action updates from Renovate, gets a
       # unit test run before it merges.
@@ -26,5 +27,7 @@ jobs:
         with:
           version-file: .tool-versions
           enable-cache: true
+      - name: Vendor pyomie
+        run: script/vendor
       - name: Run the unit tests
         run: uv run --group test pytest tests/unit -v

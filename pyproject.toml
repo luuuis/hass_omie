@@ -9,7 +9,6 @@ requires-python = ">=3.14.2,<3.16"
 dependencies = [
     "homeassistant>=2026.1.0",
     "pytz",
-    "pyomie==1.2.3",
 ]
 
 [tool.uv]
@@ -31,6 +30,10 @@ integration-test = [
 ]
 test = [
     "pytest-homeassistant>=2026.12.2",
+]
+# Copied into the integration by script/vendor, not installed in the dev environment.
+vendor = [
+    "pyomie==1.2.4",
 ]
 
 [tool.pytest.ini_options]

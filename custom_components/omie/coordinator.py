@@ -13,9 +13,9 @@ from homeassistant.helpers import event
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import utcnow
-from pyomie.main import spot_price as pyomie_spot
-from pyomie.model import OMIEResults, SpotData
 
+from ._vendor.pyomie.main import spot_price as pyomie_spot
+from ._vendor.pyomie.model import OMIEResults, SpotData
 from .const import CET, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)

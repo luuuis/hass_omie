@@ -12,6 +12,7 @@ on:
       - tests/integration/**
       - pyproject.toml
       - uv.lock
+      - script/vendor
       - .tool-versions
       # Any workflow change, including action updates from Renovate, gets an
       # integration run before it merges.
@@ -32,5 +33,7 @@ jobs:
         with:
           version-file: .tool-versions
           enable-cache: true
+      - name: Vendor pyomie
+        run: script/vendor
       - name: Run Home Assistant and check the OMIE sensors
         run: uv run --only-group integration-test pytest -p no:pytest_homeassistant tests/integration -v
