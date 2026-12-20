@@ -4,17 +4,9 @@ on:
   push:
     branches:
       - main
+  # No paths filter: this is a required check, and a workflow skipped by a
+  # filter never reports, which blocks the PR and its automerge.
   pull_request:
-    paths:
-      - custom_components/**
-      - tests/unit/**
-      - pyproject.toml
-      - uv.lock
-      - script/vendor
-      - .tool-versions
-      # Any workflow change, including action updates from Renovate, gets a
-      # unit test run before it merges.
-      - .github/workflows/**
   workflow_dispatch:
 
 env:
