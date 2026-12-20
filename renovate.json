@@ -30,6 +30,31 @@
         "pytest"
       ],
       "enabled": false
+    },
+    {
+      "description": "requires-python follows Home Assistant's Python, bumped by hand",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepTypes": [
+        "requires-python"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "uv only runs the dev tooling: bump it once a month, together with the uv-pre-commit hook that pins the same version",
+      "matchManagers": [
+        "asdf",
+        "pre-commit"
+      ],
+      "matchPackageNames": [
+        "uv",
+        "astral-sh/uv-pre-commit"
+      ],
+      "groupName": "uv",
+      "schedule": [
+        "* 0-8 1 * *"
+      ]
     }
   ]
 }
